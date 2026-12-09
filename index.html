@@ -4,37 +4,44 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LÁJAR ASOCIADOS</title>
-  <meta name="description" content="LÁJAR ASOCIADOS: un equipo de Málaga y su proyecto DJEcho.">
+  <meta name="description" content="LÁJAR ASOCIADOS: conoce nuestro equipo y descubre DJEcho.">
 
-  <!-- Tipografías (si no cargan, se usan las de sistema) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sedgwick+Ave+Display&family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <script>document.documentElement.classList.add("js");</script>
-  <style>
-    /* ==========================================================
-       COLORES Y TIPOGRAFÍA (cámbialos aquí, en un solo sitio)
-       ========================================================== */
-    :root {
-      --wall:      #211640;   /* pared: violeta noche */
-      --wall-2:    #2C1D5C;   /* pared de la segunda sección */
-      --ink:       #140D28;   /* casi negro violáceo (marcos, cabecera) */
-      --paper:     #F4EEE2;   /* papel / texto claro */
-      --paper-dim: #C9C0D8;   /* texto secundario */
-      --pink:      #49a2dd;   /* spray rosa */
-      --cyan:      #35E0D0;   /* spray turquesa */
-      --yellow:    #f5ff34;   /* spray amarillo */
 
-      --font-tag:  "Sedgwick Ave Display", "Permanent Marker", "Marker Felt", Impact, sans-serif;
-      --font-body: "Archivo", "Segoe UI", Arial, sans-serif;
+  <script>document.documentElement.classList.add("js");</script>
+
+  <style>
+    /* ==============================================
+       COLORES Y TIPOGRAFÍA
+       ============================================== */
+    :root {
+      --wall: #211640;
+      --wall-2: #2C1D5C;
+      --ink: #140D28;
+      --paper: #F4EEE2;
+      --paper-dim: #C9C0D8;
+      --pink: #49a2dd;
+      --cyan: #35E0D0;
+      --yellow: #f5ff34;
+
+      --font-tag: "Sedgwick Ave Display", Impact, sans-serif;
+      --font-body: "Archivo", Arial, sans-serif;
 
       --header-h: 4.75rem;
-      --tree-gap: 34px;       /* alto de las líneas del organigrama */
-      --disc: 150px;          /* tamaño de cada disco de vinilo */
+      --tree-gap: 34px;
+      --disc: 150px;
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-padding-top: var(--header-h); }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-padding-top: calc(var(--header-h) + 20px);
+    }
+
     body {
       margin: 0;
       background: var(--wall);
@@ -43,7 +50,7 @@
       font-size: 1.05rem;
       line-height: 1.6;
     }
-    /* Grano de pared de cemento sobre toda la página */
+
     body::before {
       content: "";
       position: fixed;
@@ -53,13 +60,23 @@
       opacity: 0.09;
       background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
     }
-    img { display: block; max-width: 100%; }
-    h1, h2, h3, p { margin: 0; }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+    }
 
     :focus-visible {
       outline: 3px solid var(--cyan);
       outline-offset: 3px;
-      border-radius: 4px;
     }
 
     .container {
@@ -67,15 +84,17 @@
       margin-inline: auto;
     }
 
-    /* ==========================================================
-       CABECERA (con cinta de precaución)
-       ========================================================== */
+    /* ==============================================
+       CABECERA Y MENÚ HAMBURGUESA
+       ============================================== */
+
     .site-header {
       position: sticky;
       top: 0;
-      z-index: 10;
-      background: rgba(20, 13, 40, 0.96);
+      z-index: 50;
+      background: rgba(20, 13, 40, 0.97);
     }
+
     .site-header::after {
       content: "";
       position: absolute;
@@ -83,77 +102,56 @@
       right: 0;
       bottom: -8px;
       height: 8px;
-      background: repeating-linear-gradient(-45deg, var(--yellow) 0 12px, var(--ink) 12px 24px);
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--yellow) 0 12px,
+        var(--ink) 12px 24px
+      );
     }
+
     .header-inner {
       min-height: var(--header-h);
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem 1.5rem;
+      gap: 1rem;
       padding-block: 0.5rem;
     }
+
     .brand {
       display: flex;
       align-items: center;
       gap: 0.75rem;
       color: var(--paper);
       text-decoration: none;
-      font-family: var(--font-body);
       font-weight: 800;
       font-size: 1.6rem;
       line-height: 1;
     }
-    /* Hueco para el logo de LÁJAR ASOCIADOS (aún sin hacer).
-       Cuando lo tengas: sustituye el <span class="logo-slot"> por
-       <img src="logo-lajar.png" alt="Logo de LÁJAR ASOCIADOS" height="46"> */
-    .logo-slot {
+
+    .brand img {
       width: 46px;
       height: 46px;
-      border: 2px dashed var(--paper-dim);
+      object-fit: contain;
       border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-family: var(--font-body);
-      font-size: 0.7rem;
-      color: var(--paper-dim);
-      flex: none;
     }
-    .site-nav { display: flex; gap: 0.5rem; }
-    .site-nav a {
-      color: var(--paper);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 1rem;
-      padding: 0.35rem 0.85rem;
-      border-radius: 3px;
-      transition: background-color 0.2s, color 0.2s;
-    }
-    .site-nav a:hover { background: rgba(244, 238, 226, 0.14); }
-    .site-nav a.is-active {
-      background: var(--pink);
-      color: var(--ink);
-      transform: rotate(-2deg);
-    }
-    
-    /* Botón de menú hamburguesa (☰) */
+
     .nav-toggle {
       display: none;
       width: 46px;
       height: 46px;
-      padding: 0;
+      flex: none;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       gap: 6px;
+      padding: 0;
       background: transparent;
       border: 2px solid var(--paper);
       border-radius: 4px;
       cursor: pointer;
-      transition: background-color 0.2s;
     }
-    .nav-toggle:hover { background: rgba(244, 238, 226, 0.14); }
+
     .nav-toggle .bar {
       display: block;
       width: 22px;
@@ -162,64 +160,136 @@
       border-radius: 2px;
       transition: transform 0.2s, opacity 0.2s;
     }
-    /* Al abrir, las tres rayas se convierten en una X */
-    .nav-toggle[aria-expanded="true"] .bar:nth-child(1) { transform: translateY(9px) rotate(45deg); }
-    .nav-toggle[aria-expanded="true"] .bar:nth-child(2) { opacity: 0; }
-    .nav-toggle[aria-expanded="true"] .bar:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
-    
 
-    /* ==========================================================
-       SECCIONES (base)
-       ========================================================== */
+    .nav-toggle[aria-expanded="true"] .bar:nth-child(1) {
+      transform: translateY(9px) rotate(45deg);
+    }
+
+    .nav-toggle[aria-expanded="true"] .bar:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-toggle[aria-expanded="true"] .bar:nth-child(3) {
+      transform: translateY(-9px) rotate(-45deg);
+    }
+
+    .site-nav {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .site-nav a {
+      display: block;
+      padding: 0.6rem 0.85rem;
+      color: var(--paper);
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 4px;
+      transition: background-color 0.2s;
+    }
+
+    .site-nav a:hover {
+      background: rgba(244,238,226,0.14);
+    }
+
+    .site-nav a.is-active {
+      background: var(--pink);
+      color: var(--ink);
+    }
+
+    .js .nav-toggle {
+      display: flex;
+    }
+
+    .js .site-nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      right: max(1.25rem, calc((100% - 1080px) / 2));
+      width: min(320px, 100% - 2.5rem);
+      margin-top: 16px;
+      padding: 0.75rem;
+      flex-direction: column;
+      gap: 0.25rem;
+      background: var(--ink);
+      border: 2px solid rgba(244,238,226,0.25);
+      border-radius: 5px;
+      box-shadow: 6px 6px 0 var(--pink);
+    }
+
+    .js .site-nav.is-open {
+      display: flex;
+    }
+
+    .js .site-nav a {
+      padding: 0.85rem 1rem;
+    }
+
+    /* ==============================================
+       SECCIONES Y TÍTULOS
+       ============================================== */
+
     .section {
       padding-block: clamp(3.5rem, 8vw, 6.5rem);
-      scroll-margin-top: var(--header-h);
+      scroll-margin-top: calc(var(--header-h) + 20px);
     }
-    .section--alt { background: var(--wall-2); }
 
-    /* Títulos tipo tag de graffiti, con goteo de pintura */
+    .section--alt {
+      background: var(--wall-2);
+    }
+
     .section-title {
       position: relative;
       display: inline-block;
       font-family: var(--font-tag);
       font-weight: 400;
-      font-size: clamp(2.8rem, 9vw, 5.75rem);
-      line-height: 1;
+      font-size: clamp(2.7rem, 8vw, 5.75rem);
+      line-height: 1.15;
       color: var(--paper);
       text-shadow: 4px 4px 0 var(--pink);
       transform: rotate(-1.5deg);
     }
-    .section-title::after {
-      content: "";
-      position: absolute;
-      left: 0.12em;
-      top: calc(100% - 0.28em);
-      width: 1.9em;
-      height: 0.95em;
-      background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><g fill='%23F4EEE2'><rect x='6' y='0' width='7' height='26' rx='3.5'/><circle cx='9.5' cy='31' r='5'/><rect x='30' y='0' width='6' height='14' rx='3'/><circle cx='33' cy='18' r='4'/><rect x='58' y='0' width='8' height='38' rx='4'/><circle cx='62' cy='44' r='5.5'/><rect x='84' y='0' width='6' height='18' rx='3'/><circle cx='87' cy='23' r='4'/></g></svg>") no-repeat left top / contain;
+
+
+    .section-intro {
+      max-width: 750px;
+      margin-top: clamp(1.5rem, 4vw, 2.5rem);
+      font-size: 1.15rem;
+      color: var(--paper-dim);
     }
 
-    /* ==========================================================
+    /* ==============================================
        1. CONÓCENOS
-       ========================================================== */
-    .about-text {
-      display: grid;
-      gap: 1.1rem;
-      max-width: 60ch;
-      margin-top: clamp(3.5rem, 7vw, 5.5rem);   /* deja sitio a las gotas del título */
-      font-size: 1.15rem;
-    }
+       ============================================== */
+
     .about {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(200px, 320px);
       gap: 2rem 4rem;
       align-items: center;
     }
-    /* El marco del logo va recto (el del proyecto DJEcho sí va torcido) */
-    .project-logo.about-logo { transform: none; }
-    
-    /* Organigrama */
-    .org { margin-top: clamp(4rem, 7vw, 6rem); }
+
+    .about-text {
+      display: grid;
+      gap: 1.1rem;
+      max-width: 60ch;
+      margin-top: clamp(1.5rem, 4vw, 2.5rem);
+      font-size: 1.15rem;
+    }
+
+    .project-logo {
+      display: block;
+      width: 100%;
+      max-width: 300px;
+      aspect-ratio: 1;
+      object-fit: contain;
+      border-radius: 28px;
+      box-shadow: 0 0 18px rgba(73,162,221,0.25);
+    }
+
+    .org {
+      margin-top: clamp(4rem, 7vw, 6rem);
+    }
 
     .org-top {
       display: flex;
@@ -227,7 +297,8 @@
       position: relative;
       padding-bottom: var(--tree-gap);
     }
-    .org-top::after {           /* línea vertical del CEO hacia abajo */
+
+    .org-top::after {
       content: "";
       position: absolute;
       left: 50%;
@@ -235,18 +306,20 @@
       height: var(--tree-gap);
       border-left: 3px dashed var(--paper-dim);
     }
+
     .org-row {
       list-style: none;
       margin: 0;
       padding: 0;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
     }
+
     .org-row .member {
       position: relative;
       padding: var(--tree-gap) 0.6rem 0;
     }
-    /* Líneas que unen cada persona con la barra horizontal */
+
     .org-row .member::before,
     .org-row .member::after {
       content: "";
@@ -256,35 +329,54 @@
       height: var(--tree-gap);
       border-top: 3px dashed var(--paper-dim);
     }
-    .org-row .member::before { right: 50%; }
-    .org-row .member::after  { left: 50%; border-left: 3px dashed var(--paper-dim); }
-    .org-row .member:first-child::before { border-top: none; }
-    .org-row .member:last-child::after   { border-top: none; }
 
-    .member { text-align: center; }
+    .org-row .member::before {
+      right: 50%;
+    }
 
-    /* Puesto: pegatina con la sigla */
-    .role { display: grid; justify-items: center; gap: 0.5rem; margin-bottom: 1.1rem; }
+    .org-row .member::after {
+      left: 50%;
+      border-left: 3px dashed var(--paper-dim);
+    }
+
+    .org-row .member:first-child::before {
+      border-top: none;
+    }
+
+    .org-row .member:last-child::after {
+      border-top: none;
+    }
+
+    .member {
+      text-align: center;
+    }
+
+    .role {
+      display: grid;
+      justify-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.1rem;
+    }
+
     .role-acr {
       display: inline-block;
       padding: 0.2em 0.55em 0.1em;
       background: var(--chip, var(--yellow));
       color: var(--ink);
       font-family: var(--font-tag);
-      font-weight: 400;
       font-size: 1.8rem;
+      font-weight: 400;
       line-height: 1;
       border-radius: 4px;
       transform: rotate(var(--tilt, -2deg));
-      box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.4);
+      box-shadow: 3px 3px 0 rgba(0,0,0,0.4);
     }
+
     .role-desc {
-      font-weight: 500;
       font-size: 0.9rem;
       color: var(--paper-dim);
     }
 
-    /* Foto circular dentro de un disco de vinilo */
     .vinyl {
       position: relative;
       width: var(--disc);
@@ -292,12 +384,23 @@
       margin-inline: auto;
       border-radius: 50%;
       background:
-        conic-gradient(from 30deg,
-          rgba(255, 255, 255, 0) 0deg, rgba(255, 255, 255, 0.24) 25deg, rgba(255, 255, 255, 0) 60deg,
-          rgba(255, 255, 255, 0) 180deg, rgba(255, 255, 255, 0.18) 205deg, rgba(255, 255, 255, 0) 240deg),
-        repeating-radial-gradient(circle at center, #0b0715 0 2px, #1d1433 2px 4px);
-      box-shadow: 0 0 0 3px var(--ink), 6px 8px 0 rgba(0, 0, 0, 0.4);
+        conic-gradient(
+          from 30deg,
+          transparent 0deg,
+          rgba(255,255,255,0.24) 25deg,
+          transparent 60deg,
+          transparent 180deg,
+          rgba(255,255,255,0.18) 205deg,
+          transparent 240deg
+        ),
+        repeating-radial-gradient(
+          circle at center,
+          #0b0715 0 2px,
+          #1d1433 2px 4px
+        );
+      box-shadow: 0 0 0 3px var(--ink), 6px 8px 0 rgba(0,0,0,0.4);
     }
+
     .avatar {
       position: absolute;
       inset: 0;
@@ -309,7 +412,10 @@
       background: var(--wall-2);
       border: 4px solid var(--chip, var(--yellow));
     }
-    .vinyl:hover { animation: spin 3s linear infinite; }
+
+    .vinyl:hover {
+      animation: spin 3s linear infinite;
+    }
 
     .name {
       margin-top: 1.1rem;
@@ -317,6 +423,7 @@
       font-size: 1.05rem;
       line-height: 1.25;
     }
+
     .note {
       margin: 0.25rem auto 0;
       max-width: 22ch;
@@ -324,9 +431,11 @@
       line-height: 1.45;
       color: var(--paper-dim);
     }
-    .note:empty { display: none; }
 
-    /* Foto grupal: pegada con cinta en la pared */
+    .note:empty {
+      display: none;
+    }
+
     .group-photo {
       position: relative;
       margin: clamp(4rem, 7vw, 6rem) auto 0;
@@ -334,8 +443,9 @@
       background: var(--paper);
       color: var(--ink);
       transform: rotate(-1deg);
-      box-shadow: 10px 12px 0 rgba(0, 0, 0, 0.4);
+      box-shadow: 10px 12px 0 rgba(0,0,0,0.4);
     }
+
     .group-photo::before,
     .group-photo::after {
       content: "";
@@ -344,27 +454,36 @@
       top: -15px;
       width: 110px;
       height: 32px;
-      background: rgba(255, 210, 63, 0.85);
+      background: rgba(255,210,63,0.85);
     }
-    .group-photo::before { left: 7%;  transform: rotate(-6deg); }
-    .group-photo::after  { right: 7%; transform: rotate(5deg); background: rgba(53, 224, 208, 0.85); }
+
+    .group-photo::before {
+      left: 7%;
+      transform: rotate(-6deg);
+    }
+
+    .group-photo::after {
+      right: 7%;
+      transform: rotate(5deg);
+      background: rgba(53,224,208,0.85);
+    }
+
     .group-photo img {
       width: 100%;
-      height: auto;
       aspect-ratio: 16 / 7;
       object-fit: cover;
     }
+
     .group-photo figcaption {
       padding: 0.55rem 0.5rem 0.7rem;
       font-family: var(--font-tag);
       font-size: 1.6rem;
-      line-height: 1.1;
     }
 
-    /* ==========================================================
+    /* ==============================================
        2. NUESTRO PROYECTO
-       ========================================================== */
-    /* Cartel pegado en la pared */
+       ============================================== */
+
     .project {
       margin-top: clamp(4.5rem, 9vw, 7rem);
       display: grid;
@@ -379,54 +498,42 @@
       box-shadow: 10px 10px 0 var(--pink);
       transform: rotate(-0.6deg);
     }
-      .project-logo {
-      display: block;
-      width: 100%;
-      max-width: 300px;
-      height: auto;
-      aspect-ratio: 1;
-      object-fit: contain;
-    
-      /* Elimina el marco cuadrado */
-      border: none;
-    
-      /* Redondea completamente las esquinas */
-      border-radius: 28px;
-    
-      /* Mantiene el toque neón del diseño */
-      box-shadow: 0 0 18px rgba(73, 162, 221, 0.25);
-    
-      background: transparent;
-      transform: none;
+
+    .project-body {
+      display: grid;
+      gap: 1.1rem;
+      max-width: 60ch;
     }
-    .project-body { display: grid; gap: 1.1rem; max-width: 60ch; }
+
     .project-name {
       font-family: var(--font-tag);
       font-weight: 400;
       font-size: clamp(3.4rem, 9vw, 6rem);
-      line-height: 0.95;
-      color: var(--ink);
+      line-height: 1;
       text-shadow: 4px 4px 0 var(--pink);
     }
+
     .project-quote {
       font-weight: 800;
       font-size: 1.25rem;
-      line-height: 1.6;
     }
-    /* Subrayado de rotulador: va en un <span> en línea para que siga cada línea del texto */
+
     .marker {
-      background: linear-gradient(transparent 52%, var(--yellow) 52% 92%, transparent 92%);
+      background: linear-gradient(
+        transparent 52%,
+        var(--yellow) 52% 92%,
+        transparent 92%
+      );
       -webkit-box-decoration-break: clone;
       box-decoration-break: clone;
       padding: 0 0.2em;
     }
 
-    /* Espacio para el diseño del lema */
-        /* Lema: las letras van directamente sobre la pared, sin recuadro */
     .lema-slot {
       margin-top: clamp(3rem, 6vw, 5rem);
       text-align: center;
     }
+
     .lema-slot img {
       margin-inline: auto;
       width: auto;
@@ -435,70 +542,267 @@
       max-height: 340px;
     }
 
-    /* ==========================================================
-       PIE
-       ========================================================== */
+    /* ==============================================
+       3. FUNCIONALIDADES DE DJECHO
+       NUEVA SECCIÓN
+       ============================================== */
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+      margin-top: 3.5rem;
+    }
+
+    .feature-card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: var(--ink);
+      border: 2px solid rgba(244,238,226,0.2);
+      border-radius: 12px;
+      box-shadow: 7px 7px 0 rgba(0,0,0,0.25);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--cyan);
+    }
+
+    .feature-video {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at center, #43267b, #140D28 75%);
+      border-bottom: 3px solid var(--pink);
+    }
+
+    .video-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      padding: 1rem;
+      text-align: center;
+      color: var(--paper-dim);
+      font-size: 0.9rem;
+    }
+
+    .play-symbol {
+      width: 76px;
+      height: 76px;
+      display: grid;
+      place-items: center;
+      padding-left: 6px;
+      border: 3px solid var(--yellow);
+      border-radius: 50%;
+      color: var(--yellow);
+      font-size: 2.4rem;
+      line-height: 1;
+      box-shadow: 0 0 20px rgba(245,255,52,0.15);
+    }
+
+    .feature-video video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000;
+    }
+
+    .feature-content {
+      display: grid;
+      align-content: start;
+      gap: 0.85rem;
+      flex: 1;
+      padding: 1.75rem;
+    }
+
+    .feature-number {
+      width: fit-content;
+      padding: 0.15rem 0.65rem;
+      background: var(--yellow);
+      color: var(--ink);
+      font-family: var(--font-tag);
+      font-size: 1.45rem;
+      line-height: 1.1;
+      transform: rotate(-3deg);
+    }
+
+    .feature-title {
+      font-family: var(--font-tag);
+      font-weight: 400;
+      font-size: 2.1rem;
+      line-height: 1.1;
+      color: var(--paper);
+      text-shadow: 2px 2px 0 var(--pink);
+    }
+
+    .feature-description {
+      font-size: 1rem;
+      color: var(--paper-dim);
+    }
+
+    /* ==============================================
+       4. CONTÁCTANOS
+       NUEVA SECCIÓN
+       ============================================== */
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 3.5rem;
+    }
+
+    .contact-card {
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      background: var(--paper);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      border-radius: 6px;
+      box-shadow: 8px 8px 0 var(--pink);
+    }
+
+    .contact-card:nth-child(2) {
+      box-shadow: 8px 8px 0 var(--cyan);
+    }
+
+    .contact-heading {
+      margin-bottom: 1rem;
+      font-family: var(--font-tag);
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .contact-card p {
+      margin-bottom: 1.25rem;
+    }
+
+    .contact-link {
+      display: inline-block;
+      max-width: 100%;
+      padding: 0.7rem 1.2rem;
+      background: var(--yellow);
+      color: var(--ink);
+      font-weight: 800;
+      text-decoration: none;
+      border-radius: 4px;
+      overflow-wrap: anywhere;
+      transition: transform 0.2s;
+    }
+
+    .contact-link:hover {
+      transform: rotate(-2deg);
+    }
+
+    .contact-pending {
+      display: inline-block;
+      padding: 0.7rem 1rem;
+      background: #e2deed;
+      color: #4d4261;
+      border: 2px dashed #a69ab8;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .social-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .contact-banner {
+      margin-top: 4rem;
+      padding: 2rem;
+      text-align: center;
+      border: 2px dashed var(--cyan);
+      border-radius: 8px;
+    }
+
+    .contact-banner p {
+      font-family: var(--font-tag);
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      line-height: 1.3;
+      color: var(--yellow);
+    }
+
+    /* ==============================================
+       PIE DE PÁGINA
+       ============================================== */
+
     .site-footer {
       padding-block: 2rem;
       font-size: 0.95rem;
       color: var(--paper-dim);
-      border-top: 3px dashed rgba(201, 192, 216, 0.4);
+      border-top: 3px dashed rgba(201,192,216,0.4);
     }
 
-    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
 
-    /* ==========================================================
-       RESPONSIVE
-       ========================================================== */
+    /* ==============================================
+       DISEÑO RESPONSIVE
+       ============================================== */
+
     @media (max-width: 900px) {
-      .about { grid-template-columns: 1fr; }
-      .about-logo { justify-self: center; }
-      .project { grid-template-columns: 1fr; }
-      .project-logo { max-width: 260px; }
+      .about {
+        grid-template-columns: 1fr;
+      }
+
+      .about-logo {
+        justify-self: center;
+      }
+
+      .project {
+        grid-template-columns: 1fr;
+      }
+
+      .project-logo {
+        max-width: 260px;
+      }
     }
 
     @media (max-width: 820px) {
-      /* En móvil el organigrama pasa a 2 columnas, sin líneas */
-      .org-top { padding-bottom: 2.5rem; }
-      .org-top::after { display: none; }
+      .org-top {
+        padding-bottom: 2.5rem;
+      }
+
+      .org-top::after {
+        display: none;
+      }
+
       .org-row {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 2.5rem 1rem;
       }
-      .org-row .member { padding: 0; }
+
+      .org-row .member {
+        padding: 0;
+      }
+
       .org-row .member::before,
-      .org-row .member::after { display: none; }
+      .org-row .member::after {
+        display: none;
+      }
+
       .org-row .member:last-child:nth-child(odd) {
         grid-column: 1 / -1;
         justify-self: center;
-        max-width: 50%;
       }
     }
-        /* Menú hamburguesa: los enlaces viven SIEMPRE en un desplegable
-       (portátil, tableta y móvil). Solo se activa si hay JavaScript. */
-    .js .header-inner { flex-wrap: nowrap; }
-    .js .nav-toggle { display: flex; }
-    .js .site-nav {
-      display: none;
-      position: absolute;
-      top: 100%;
-      right: max(1.25rem, calc((100% - 1080px) / 2));   /* alineado con el botón */
-      width: min(280px, 100% - 2.5rem);
-      margin-top: 16px;                                  /* deja libre la cinta de precaución */
-      flex-direction: column;
-      gap: 0.25rem;
-      padding: 0.75rem;
-      background: var(--ink);
-      border: 2px solid rgba(244, 238, 226, 0.25);
-      border-radius: 4px;
-      box-shadow: 6px 6px 0 var(--pink);
-    }
-    .js .site-nav.is-open { display: flex; }
-    .js .site-nav a { padding: 0.8rem 1rem; font-size: 1.15rem; }
-    .js .site-nav a.is-active { transform: none; }
 
     @media (max-width: 700px) {
-      /* En móvil el desplegable ocupa todo el ancho */
       .js .site-nav {
         left: 0;
         right: 0;
@@ -506,267 +810,1040 @@
         margin-top: 8px;
         padding: 0.75rem 1.25rem 1.25rem;
         border: 0;
-        border-bottom: 3px dashed rgba(201, 192, 216, 0.4);
+        border-bottom: 3px dashed var(--paper-dim);
         border-radius: 0;
         box-shadow: none;
       }
+
+      .features-grid,
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
     }
+
     @media (max-width: 520px) {
-      :root { --disc: 132px; }
-      .group-photo img { aspect-ratio: 4 / 3; }
+      :root {
+        --disc: 132px;
+      }
+
+      .brand {
+        font-size: 1.15rem;
+      }
+
+      .brand img {
+        width: 40px;
+        height: 40px;
+      }
+
+      .group-photo img {
+        aspect-ratio: 4 / 3;
+      }
+
       .group-photo::before,
-      .group-photo::after { width: 80px; }
-    }
-    
-    @media (max-width: 380px) {
-      .brand { font-size: 1.3rem; }
+      .group-photo::after {
+        width: 80px;
+      }
+
+      .feature-content {
+        padding: 1.4rem;
+      }
+
+      .contact-card {
+        padding: 1.5rem;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+      * {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+      }
     }
+
+    /* ==============================================
+       CABECERA ACTUALIZADA: INSPIRACIÓN CORPORATIVA
+       Contacto visible + hamburguesa alineada a derecha
+       ============================================== */
+    .site-header .header-inner {
+      width: min(100% - 32px, 1480px);
+      max-width: none;
+      margin-inline: auto;
+      position: relative;
+      gap: 1rem;
+    }
+
+    .header-actions {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: clamp(0.6rem, 2vw, 1.5rem);
+      flex-shrink: 0;
+    }
+
+    .header-contact {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.5rem 1.35rem;
+      background: var(--yellow);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 2px solid var(--yellow);
+      border-radius: 4px;
+      transition: background-color .2s, color .2s, transform .2s;
+      white-space: nowrap;
+    }
+
+    .header-contact:hover {
+      background: transparent;
+      color: var(--yellow);
+      transform: translateY(-2px);
+    }
+
+    .js .site-nav {
+      right: 0;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 700px) {
+      .site-header .header-inner { width: calc(100% - 24px); }
+      .js .site-nav {
+        left: 0;
+        right: 0;
+        width: auto;
+        margin-top: 8px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .header-actions { gap: 0.45rem; }
+      .header-contact { font-size: .78rem; padding: .4rem .65rem; min-height: 40px; }
+      .nav-toggle { width: 42px; height: 42px; }
+      .brand { gap: .4rem; font-size: clamp(.8rem, 3.4vw, 1.15rem); }
+      .brand img { width: 34px; height: 34px; }
+    }
+    @media (max-width: 370px) {
+      .brand span { max-width: 88px; line-height: 1.05; }
+      .header-contact { padding-inline: .5rem; }
+    }
+
+
+
+    /* NAVEGACIÓN SUPERIOR DESTACADA */
+    .header-links {
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      flex: 1 1 auto;
+      min-width: 0;
+      gap: clamp(.4rem, 1.3vw, 1.5rem);
+      margin-left: clamp(1rem, 3vw, 3.5rem);
+    }
+    .header-links a {
+      color: var(--paper);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: clamp(.77rem, .91vw, .95rem);
+      white-space: nowrap;
+      padding: .6rem .2rem;
+      border-bottom: 2px solid transparent;
+      transition: color .2s, border-color .2s;
+    }
+    .header-links a:hover,
+    .header-links a.is-active {
+      color: var(--yellow);
+      border-bottom-color: var(--yellow);
+    }
+    .site-nav .mobile-nav-item { display: none; }
+    @media (max-width: 1180px) {
+      .header-links { display: none; }
+      .site-nav .mobile-nav-item { display: block; }
+    }
+
+
+    /* SUBMENÚS DE CABECERA: QUIÉNES SOMOS Y FUNCIONALIDADES */
+    .header-dropdown { position: relative; flex: 0 0 auto; }
+    .header-dropdown details { position: relative; }
+    .header-dropdown summary,
+    .mobile-nav-group summary {
+      cursor: pointer;
+      list-style: none;
+      font-weight: 700;
+    }
+    .header-dropdown summary::-webkit-details-marker,
+    .mobile-nav-group summary::-webkit-details-marker { display: none; }
+    .header-dropdown summary {
+      color: var(--paper);
+      font-size: clamp(.77rem, .91vw, .95rem);
+      white-space: nowrap;
+      padding: .6rem .2rem;
+      border-bottom: 2px solid transparent;
+    }
+    .header-dropdown summary:hover,
+    .header-dropdown details[open] > summary {
+      color: var(--yellow);
+      border-bottom-color: var(--yellow);
+    }
+    .header-dropdown summary span,
+    .mobile-nav-group summary span { margin-left: .3rem; }
+    .header-submenu {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      min-width: 215px;
+      padding: .55rem;
+      z-index: 70;
+      display: grid;
+      gap: .15rem;
+      background: var(--ink);
+      border: 1px solid rgba(244,238,226,.25);
+      border-radius: 5px;
+      box-shadow: 5px 5px 0 var(--pink);
+    }
+    .header-links .header-submenu a {
+      display: block;
+      padding: .7rem .8rem;
+      border-bottom: none;
+      font-size: .9rem;
+    }
+    .header-submenu a:hover { background: var(--wall-2); }
+    .mobile-nav-group summary {
+      padding: .85rem 1rem;
+      color: var(--paper);
+      font-size: 1.15rem;
+    }
+    .mobile-submenu { padding-left: .9rem; border-left: 2px solid var(--cyan); margin-left: 1rem; }
+    .js .site-nav .mobile-submenu a { padding: .65rem .85rem; font-size: 1rem; }
+    .mobile-nav-group[open] > summary { color: var(--yellow); }
+
+    /* ==============================================
+       NUEVAS SECCIONES: HOME, PASOS, PRUEBA, FAQ
+       ============================================== */
+    .hero { position:relative; overflow:hidden; background: radial-gradient(ellipse at 80% 40%,#38216a 0%,var(--wall) 55%,#170e30 100%); border-bottom:1px solid rgba(244,238,226,.15); }
+    .hero-layout { min-height:min(700px,78vh); display:grid; grid-template-columns:1.2fr .8fr; align-items:center; gap:3rem; padding-block:clamp(5rem,9vw,8rem); }
+    .eyebrow { color:var(--cyan); font-size:.78rem; font-weight:800; letter-spacing:.17em; text-transform:uppercase; }
+    .hero-copy {position:relative;z-index:1}
+    .hero-copy h1 { font-family:var(--font-tag); font-weight:400; font-size:clamp(3.8rem,7vw,7.2rem); line-height:.99; letter-spacing:.012em; margin:1.4rem 0 1.2rem; max-width:11ch; }
+    .hero-copy h1 span { color:var(--yellow); text-shadow:5px 5px 0 #49a2dd; }
+    .hero-copy>p:not(.eyebrow) { max-width:53ch; font-size:1.15rem; color:var(--paper-dim); }
+    .hero-buttons,.trial-actions { display:flex; flex-wrap:wrap; gap:.8rem; margin-top:2rem; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:.6rem; min-height:48px; padding:.8rem 1.25rem; border-radius:4px; font-size:.95rem; font-weight:800; line-height:1.3; text-decoration:none; border:2px solid transparent; transition:transform .2s,background .2s; }
+    a.btn:hover {transform:translateY(-3px)}
+    .btn-primary { background:var(--yellow); color:var(--ink); }
+    .btn-outline { border-color:var(--paper); color:var(--paper); background:transparent; }
+    .btn-disabled { background:#6d6584; color:#ece6f1; cursor:not-allowed; }
+    .hero-art {position:relative;display:grid;place-items:center;min-height:420px;isolation:isolate}
+    .hero-glow { position:absolute; inset:12%; background:radial-gradient(circle,rgba(53,224,208,.5),rgba(73,162,221,.2) 42%,transparent 72%);filter:blur(25px);z-index:-1; }
+    .hero-disc { display:grid;place-items:center;width:min(100%,370px);aspect-ratio:1;border-radius:50%;padding:11%;background:repeating-radial-gradient(circle,#100b1d 0 3px,#281a47 4px 6px);box-shadow:0 0 0 4px #090611,18px 26px 35px rgba(0,0,0,.4);transform:rotate(-10deg); }
+    .hero-disc img {width:100%; aspect-ratio:1;object-fit:contain;border-radius:22px;}
+    .hero-tag { position:absolute;padding:.25rem .65rem;background:var(--yellow);color:var(--ink);font-family:var(--font-tag);font-size:1.6rem;box-shadow:4px 5px 0 rgba(0,0,0,.3); }
+    .hero-tag-1 {left:0;top:18%;transform:rotate(-8deg)} .hero-tag-2 {right:0;bottom:15%;background:var(--cyan);transform:rotate(7deg)}
+    .hero-bottom { border-top:1px solid rgba(255,255,255,.15);padding:1rem 0;font-size:.75rem;letter-spacing:.25em;color:var(--paper-dim);font-weight:800; }
+    .hero-bottom .container {display:flex;justify-content:space-between;}
+    .audience-grid,.feedback-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin-top:3rem;}
+    .audience-card {display:flex;flex-direction:column;align-items:flex-start;gap:1.1rem;min-height:320px;padding:clamp(1.5rem,4vw,3rem);border:2px solid rgba(244,238,226,.24);border-radius:8px;background:#2b1a57;}
+    .audience-promoter {background:#152d43;}
+    .audience-emoji {font-size:2.7rem}.audience-card h3 {font-family:var(--font-tag);font-size:clamp(2.5rem,5vw,4rem);font-weight:400;line-height:1;}
+    .audience-card p {color:var(--paper-dim);flex:1}.text-arrow {color:var(--yellow);font-weight:800;text-decoration:none;border-bottom:2px solid var(--yellow);}
+    .steps-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:3.5rem;}
+    .step-card {padding:1.5rem;background:var(--ink);border:1px solid rgba(244,238,226,.2);border-top:4px solid var(--cyan);border-radius:4px;}
+    .step-index {font-family:var(--font-tag);font-size:2.6rem;color:var(--yellow);}.step-card h3{font-size:1.15rem;margin:.6rem 0}.step-card p{font-size:.95rem;color:var(--paper-dim)}
+    .section-footnote{max-width:720px;margin-top:1.8rem;color:var(--paper-dim);font-size:.85rem}.section-button{margin-top:1.8rem}
+    .trial-layout {display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:3rem;}
+    .trial-visual{min-height:400px;display:grid;place-items:center;position:relative;overflow:hidden}.trial-glow{position:absolute;width:260px;aspect-ratio:1;background:var(--pink);filter:blur(85px);opacity:.24;z-index:0}
+    .phone {width:190px;height:360px;background:#110c23;border:7px solid #6b638a;border-radius:32px;box-shadow:20px 25px 28px rgba(0,0,0,.35);display:grid;place-items:center;position:relative;z-index:1;transform:rotate(8deg);padding:1rem;}
+    .phone-notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);height:16px;width:62px;background:#6b638a;border-radius:20px}.phone img{width:100%;border-radius:20px}
+    .faq-container {max-width:980px}.faq-list {margin-top:3rem;display:grid;gap:.75rem}.faq-list details{border:1px solid rgba(244,238,226,.25);border-radius:6px;background:var(--ink);padding:0 1.4rem}.faq-list summary{cursor:pointer;list-style:none;padding:1.3rem 2rem 1.3rem 0;font-weight:800;position:relative}.faq-list summary::-webkit-details-marker{display:none}.faq-list summary::after{content:'+';position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:1.7rem;color:var(--yellow)}.faq-list details[open] summary::after{content:'−'}.faq-list details p{padding-bottom:1.4rem;color:var(--paper-dim)}
+    .feedback-card {padding:clamp(1.5rem,4vw,3rem);background:var(--ink);border:2px solid var(--cyan);border-radius:8px;display:flex;flex-direction:column;align-items:flex-start;gap:1.1rem}.feedback-card-outline{border-color:rgba(244,238,226,.3)}.feedback-icon{font-family:var(--font-tag);font-size:3.5rem;line-height:1;color:var(--yellow)}.feedback-card h3{font-family:var(--font-tag);font-weight:400;font-size:2.6rem;line-height:1.1}.feedback-card p{color:var(--paper-dim)}.feedback-card .btn{margin-top:auto}.feedback-note{font-size:.88rem;opacity:.8}
+    @media(max-width:900px){.hero-layout{grid-template-columns:1fr .85fr;gap:1rem}.hero-copy h1{font-size:clamp(3.3rem,7vw,5.5rem)}.steps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:700px){.hero-layout,.trial-layout,.audience-grid,.feedback-grid{grid-template-columns:1fr}.hero-layout{padding-block:4rem 2rem}.hero-art{min-height:320px}.hero-disc{width:260px}.trial-visual{min-height:290px}.phone{width:150px;height:275px}.hero-copy h1{font-size:clamp(3.1rem,12vw,5.5rem)}.section-intro{line-height:1.6}.audience-card{min-height:unset}}
+    @media(max-width:470px){.steps-grid{grid-template-columns:1fr}.hero-buttons .btn{width:100%}.hero-tag{font-size:1.2rem}}
+
   </style>
 </head>
 
 <body>
 
-  <!-- ============================ CABECERA ============================ -->
+  <!-- ==========================================
+       CABECERA
+       ========================================== -->
+
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#conocenos">
-        <!-- LOGO DE LÁJAR ASOCIADOS: pendiente (ver comentario en el CSS) -->
-        <img src="images/LOGOFONDO.jpg" alt="Logo de LÁJAR ASOCIADOS" height="46">
-        LÁJAR ASOCIADOS
+
+      <a class="brand" href="#inicio">
+        <img src="images/LOGOFONDO.jpg" alt="Logo de LÁJAR ASOCIADOS">
+        <span>LÁJAR ASOCIADOS</span>
       </a>
-      <nav class="site-nav" id="menu-principal" aria-label="Principal">
-        <a href="#conocenos">Conócenos</a>
-        <a href="#proyecto">Nuestro proyecto</a>
-        <!-- <a href="#tercer-apartado">Nombre del tercer apartado</a> -->
+
+      <!-- Enlaces principales visibles en la cabecera de escritorio -->
+      <nav class="header-links" aria-label="Apartados destacados">
+        <div class="header-dropdown">
+          <details>
+            <summary>Quiénes somos <span aria-hidden="true">⌄</span></summary>
+            <div class="header-submenu">
+              <a href="#conocenos">Conócenos</a>
+              <a href="#proyecto">Nuestro proyecto</a>
+            </div>
+          </details>
+        </div>
+        <div class="header-dropdown">
+          <details>
+            <summary>Funcionalidades <span aria-hidden="true">⌄</span></summary>
+            <div class="header-submenu">
+              <a href="#como-funciona">Cómo funciona</a>
+              <a href="#funcionalidades">Funcionalidades</a>
+            </div>
+          </details>
+        </div>
+        <a href="#prueba">Prueba la app</a>
+        <a href="#publicos">Para DJs y promotores</a>
       </nav>
-      <!-- MENÚ HAMBURGUESA (☰): visible solo en móvil -->
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
-        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
-      </button>
+
+      <!-- Acciones de cabecera: contacto siempre visible y menú a la derecha -->
+      <div class="header-actions">
+        <a class="header-contact" href="#contacto">Contáctanos</a>
+
+        <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="menu-principal"
+        aria-label="Abrir menú"
+      >
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        </button>
+      </div>
+
+      <!-- Menú hamburguesa: solo el resto de apartados en escritorio -->
+      <nav class="site-nav" id="menu-principal" aria-label="Menú principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#preguntas">Preguntas frecuentes</a>
+        <a href="#opiniones">Comentarios y opiniones</a>
+        <!-- En móviles se añaden las opciones superiores con sus subapartados -->
+        <details class="mobile-nav-item mobile-nav-group">
+          <summary>Quiénes somos <span aria-hidden="true">⌄</span></summary>
+          <div class="mobile-submenu">
+            <a href="#conocenos">Conócenos</a>
+            <a href="#proyecto">Nuestro proyecto</a>
+          </div>
+        </details>
+        <details class="mobile-nav-item mobile-nav-group">
+          <summary>Funcionalidades <span aria-hidden="true">⌄</span></summary>
+          <div class="mobile-submenu">
+            <a href="#como-funciona">Cómo funciona</a>
+            <a href="#funcionalidades">Funcionalidades</a>
+          </div>
+        </details>
+        <a class="mobile-nav-item" href="#prueba">Prueba la app</a>
+        <a class="mobile-nav-item" href="#publicos">Para DJs y promotores</a>
+      </nav>
+
     </div>
   </header>
 
   <main>
 
-    <!-- ============================ 1. CONÓCENOS ============================ -->
+    <!-- INICIO: PORTADA PRINCIPAL -->
+    <section id="inicio" class="hero" aria-labelledby="hero-title">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow">LÁJAR ASOCIADOS PRESENTA · DJECHO</p>
+          <h1 id="hero-title">TU PRÓXIMO <span>BOLO</span> EMPIEZA AQUÍ.</h1>
+          <p>Una nueva forma de conectar DJs y promotores, descubrir talento y crear oportunidades en la escena musical.</p>
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="#proyecto">Descubre DJEcho <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-outline" href="#como-funciona">Cómo funciona</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Identidad visual de DJEcho">
+          <div class="hero-glow"></div>
+          <div class="hero-disc"><img src="images/LOGODJEcho.png" alt="Logotipo de DJEcho"></div>
+          <span class="hero-tag hero-tag-1">TALENTO</span>
+          <span class="hero-tag hero-tag-2">CONEXIÓN</span>
+        </div>
+      </div>
+      <div class="hero-bottom"><div class="container">DESCUBRE · CONECTA · ACTÚA <span aria-hidden="true">↓</span></div></div>
+    </section>
+
+
+    <!-- ==========================================
+         1. CONÓCENOS
+         ========================================== -->
+
     <section id="conocenos" class="section" aria-labelledby="titulo-conocenos">
       <div class="container">
-        <div class="about">
-          <div class="about-main">
-        <h1 id="titulo-conocenos" class="section-title">Conócenos</h1>
-        <div class="about-text">
-            <!-- TEXTO INVENTADO: sustitúyelo por la descripción real del grupo -->
-            <p>Somos LÁJAR ASOCIADOS, un equipo de cinco estudiantes de Ingeniería de Telecomunicaciones de Málaga que se juntó con una idea clara: crear tecnología útil para la gente que mueve la cultura de su ciudad. Cada uno aporta una mirada distinta, y de esa mezcla salen proyectos que se piensan en equipo.</p>
-            <p>Trabajamos con cercanía y sin prisas innecesarias: escuchamos primero, probamos y mejoramos con lo que aprendemos. Nuestro primer proyecto, DJEcho, nace de esa forma de trabajar.</p>
-        </div>
-        </div>
-          <!-- LOGO EN MARCO: cambia el src por tu logo -->
-          <img class="project-logo about-logo" src="images/LOGOGrande.jpg" alt="Logo de LÁJAR ASOCIADOS" width="600" height="600" data-fallback="logo">
-        </div>
-      
 
-        <!-- ORGANIGRAMA
-             Para cambiar una foto: modifica el src de cada <img class="avatar">
-             (por ejemplo src="fotos/ceo.jpg"). La foto se ve dentro de un disco de vinilo.
-             Para cambiar el nombre o el texto opcional: edita los <p>.
-             Si no quieres texto opcional, deja el <p class="note"></p> vacío.
-             El color de cada pegatina se cambia en style="--chip: ..." -->
+        <div class="about">
+
+          <div class="about-main">
+            <h2 id="titulo-conocenos" class="section-title">Conócenos</h2>
+
+            <div class="about-text">
+              <p>
+                Somos LÁJAR ASOCIADOS, un equipo de cinco estudiantes de
+                Ingeniería de Telecomunicaciones de Málaga que se juntó
+                con una idea clara: crear tecnología útil para la gente
+                que mueve la cultura de su ciudad.
+              </p>
+
+              <p>
+                Trabajamos con cercanía y sin prisas innecesarias:
+                escuchamos primero, probamos y mejoramos con lo que
+                aprendemos. Nuestro primer proyecto, DJEcho, nace de
+                esa forma de trabajar.
+              </p>
+            </div>
+          </div>
+
+          <img
+            class="project-logo about-logo"
+            src="images/LOGOGrande.jpg"
+            alt="Logo de LÁJAR ASOCIADOS"
+          >
+
+        </div>
+
+        <!-- ORGANIGRAMA -->
         <div class="org" role="group" aria-label="Organigrama del equipo">
 
           <div class="org-top">
             <div class="member" style="--chip: var(--yellow); --tilt: -3deg;">
-              <h3 class="role"><span class="role-acr">CEO</span><span class="role-desc">Dirección general</span></h3>
-              <div class="vinyl"><img class="avatar" src="images/FotoLUCIA.png" alt="Foto del CEO (provisional)" width="93" height="93" data-fallback="avatar"></div>
-              <p class="name"> Lucía Ron </p>
+              <h3 class="role">
+                <span class="role-acr">CEO</span>
+                <span class="role-desc">Dirección general</span>
+              </h3>
+              <div class="vinyl">
+                <img class="avatar" src="images/FotoLUCIA.png" alt="Lucía Ron">
+              </div>
+              <p class="name">Lucía Ron</p>
               <p class="note"></p>
             </div>
           </div>
 
           <ul class="org-row">
+
             <li class="member" style="--chip: var(--cyan); --tilt: 2deg;">
-              <h3 class="role"><span class="role-acr">CTO</span><span class="role-desc">Tecnología</span></h3>
-              <div class="vinyl"><img class="avatar" src="images/FotoANGELA.jpg" alt="Foto del CTO (provisional)" width="93" height="93" data-fallback="avatar"></div>
-              <p class="name"> Ángela Fuentes </p>
+              <h3 class="role">
+                <span class="role-acr">CTO</span>
+                <span class="role-desc">Tecnología</span>
+              </h3>
+              <div class="vinyl">
+                <img class="avatar" src="images/FotoANGELA.jpg" alt="Ángela Fuentes">
+              </div>
+              <p class="name">Ángela Fuentes</p>
               <p class="note"></p>
             </li>
+
             <li class="member" style="--chip: var(--pink); --tilt: -2deg;">
-              <h3 class="role"><span class="role-acr">CPO</span><span class="role-desc">Producto</span></h3>
-              <div class="vinyl"><img class="avatar" src="images/FotoJOSE.JPG" alt="Foto del CPO (provisional)" width="93" height="93" loading="lazy" data-fallback="avatar"></div>
-              <p class="name"> José Antonio Osuna </p>
-              <p class="note"> Junto a la colaboración de Ricardo Pau. </p>
+              <h3 class="role">
+                <span class="role-acr">CPO</span>
+                <span class="role-desc">Producto</span>
+              </h3>
+              <div class="vinyl">
+                <img class="avatar" src="images/FotoJOSE.JPG" alt="José Antonio Osuna">
+              </div>
+              <p class="name">José Antonio Osuna</p>
+              <p class="note">Junto a la colaboración de Ricardo Pau.</p>
             </li>
+
             <li class="member" style="--chip: var(--yellow); --tilt: 3deg;">
-              <h3 class="role"><span class="role-acr">COO</span><span class="role-desc">Operaciones</span></h3>
-              <div class="vinyl"><img class="avatar" src="images/FotoALICIA.jpeg" alt="Foto del COO (provisional)" width="93" height="93" loading="lazy" data-fallback="avatar"></div>
-              <p class="name"> Alicia Simón </p>
+              <h3 class="role">
+                <span class="role-acr">COO</span>
+                <span class="role-desc">Operaciones</span>
+              </h3>
+              <div class="vinyl">
+                <img class="avatar" src="images/FotoALICIA.jpeg" alt="Alicia Simón">
+              </div>
+              <p class="name">Alicia Simón</p>
               <p class="note"></p>
             </li>
+
             <li class="member" style="--chip: var(--cyan); --tilt: -1.5deg;">
-              <h3 class="role"><span class="role-acr">CFO</span><span class="role-desc">Finanzas</span></h3>
-              <div class="vinyl"><img class="avatar" src="images/FotoLUCIA.png" alt="Foto del CFO (provisional)" width="93" height="93" loading="lazy" data-fallback="avatar"></div>
-              <p class="name"> Lucía Ron </p>
-              <p class="note"> Junto a la colaboración de Alicia Simón. </p>
+              <h3 class="role">
+                <span class="role-acr">CFO</span>
+                <span class="role-desc">Finanzas</span>
+              </h3>
+              <div class="vinyl">
+                <img class="avatar" src="images/FotoLUCIA.png" alt="Lucía Ron">
+              </div>
+              <p class="name">Lucía Ron</p>
+              <p class="note">Junto a la colaboración de Alicia Simón.</p>
             </li>
+
             <li class="member" style="--chip: var(--pink); --tilt: 2.5deg;">
-              <h3 class="role"><span class="role-acr">CMO</span><span class="role-desc">Marketing</span></h3>
-              <div class="vinyl"><img class="avatar" src="images/FotoRICARDO.jpg" alt="Foto del CMO (provisional)" width="93" height="93" loading="lazy" data-fallback="avatar"></div>
-              <p class="name"> Ricardo Pau </p>
-              <p class="note"> Junto a la colaboración de José Antonio Osuna. </p>
+              <h3 class="role">
+                <span class="role-acr">CMO</span>
+                <span class="role-desc">Marketing</span>
+              </h3>
+              <div class="vinyl">
+                <img class="avatar" src="images/FotoRICARDO.jpg" alt="Ricardo Pau">
+              </div>
+              <p class="name">Ricardo Pau</p>
+              <p class="note">Junto a la colaboración de José Antonio Osuna.</p>
             </li>
+
           </ul>
         </div>
 
-        <!-- FOTO GRUPAL: cambia el src por vuestra foto real -->
+        <!-- FOTO GRUPAL -->
         <figure class="group-photo">
-          <img src="images/FOTOGrupal.jpeg" alt="Foto grupal del equipo de LÁJAR ASOCIADOS" width="1400" height="620" loading="lazy" data-fallback="photo">
+          <img
+            src="images/FOTOGrupal.jpeg"
+            alt="Equipo de LÁJAR ASOCIADOS"
+            loading="lazy"
+          >
           <figcaption>El equipo de LÁJAR ASOCIADOS</figcaption>
         </figure>
 
       </div>
     </section>
 
-    <!-- ============================ 2. NUESTRO PROYECTO ============================ -->
+    <!-- ==========================================
+         2. NUESTRO PROYECTO
+         ========================================== -->
+
     <section id="proyecto" class="section section--alt" aria-labelledby="titulo-proyecto">
       <div class="container">
 
         <h2 id="titulo-proyecto" class="section-title">Nuestro proyecto</h2>
 
         <div class="project">
-          <!-- LOGO DE DJEcho: cambia el src por el logo real -->
-          <img class="project-logo" src="images/LOGODJEcho.png">
+
+          <img
+            class="project-logo"
+            src="images/LOGODJEcho.png"
+            alt="Logo de DJEcho"
+          >
 
           <div class="project-body">
             <h3 class="project-name">DJEcho</h3>
-            <p>DJEcho es una plataforma creada para dar visibilidad al talento de los DJs, especialmente a aquellos que están empezando y buscan una oportunidad para hacerse un hueco en la escena musical de Málaga.</p>
-            <p>Con DJEcho, los DJs pueden mostrar su música, experiencia y reseñas, mientras que los promotores pueden descubrir nuevos talentos de su zona sin que el número de seguidores sea lo más importante.</p>
-            <p class="project-quote"><span class="marker">Porque todo DJ merece una oportunidad para demostrar lo que puede hacer.</span></p>
+
+            <p>
+              DJEcho es una plataforma creada para dar visibilidad al
+              talento de los DJs, especialmente a aquellos que están
+              empezando y buscan una oportunidad para hacerse un hueco
+              en la escena musical de Málaga.
+            </p>
+
+            <p>
+              Con DJEcho, los DJs pueden mostrar su música, experiencia
+              y reseñas, mientras que los promotores pueden descubrir
+              nuevos talentos de su zona sin que el número de seguidores
+              sea lo más importante.
+            </p>
+
+            <p class="project-quote">
+              <span class="marker">
+                Porque todo DJ merece una oportunidad para demostrar
+                lo que puede hacer.
+              </span>
+            </p>
           </div>
+
         </div>
 
-        <!-- ESPACIO PARA EL DISEÑO DEL LEMA
-             Sustituye TODO el contenido de este bloque por:
-             <img src="lema.png" alt="Nuestro lema"> -->
         <div class="lema-slot">
-            <img src="images/lema.png" alt="Sin Boca a Boca y Pincho por Qué me Toca">
+          <img
+            src="images/lema.png"
+            alt="Sin Boca a Boca y Pincho por Qué me Toca"
+          >
         </div>
 
       </div>
     </section>
 
-    <!-- ============================ 3. TERCER APARTADO (opcional) ============================
-         Quita los símbolos de comentario y rellénalo cuando lo tengáis claro.
-         Recuerda activar también su enlace en el menú de la cabecera.
+    <!-- ==========================================
+         3. FUNCIONALIDADES
+         NUEVO APARTADO
 
-    <section id="tercer-apartado" class="section" aria-labelledby="titulo-tercero">
+         PARA AÑADIR UN VÍDEO:
+         1. Crea una carpeta llamada videos.
+         2. Guarda dentro el archivo MP4.
+         3. Sustituye el div.video-placeholder
+            de la tarjeta correspondiente por:
+
+         <video controls preload="metadata">
+           <source src="videos/nombre.mp4" type="video/mp4">
+           Tu navegador no soporta vídeos.
+         </video>
+         ========================================== -->
+
+
+    <!-- PARA QUIÉN ES DJECHO -->
+    <section id="publicos" class="section" aria-labelledby="titulo-publicos">
       <div class="container">
-        <h2 id="titulo-tercero" class="section-title">Título</h2>
-        <p>Contenido…</p>
+        <h2 id="titulo-publicos" class="section-title">Para ti</h2>
+        <p class="section-intro">Dos perfiles distintos, una misma escena musical. Encuentra tu sitio en DJEcho.</p>
+        <div class="audience-grid">
+          <article class="audience-card audience-dj">
+            <span class="audience-emoji" aria-hidden="true">🎧</span>
+            <span class="eyebrow">SI ERES ARTISTA</span>
+            <h3>Para DJs</h3>
+            <p>Da visibilidad a tu trabajo, crea un perfil con tu contenido y conecta con personas que organizan eventos.</p>
+            <a class="text-arrow" href="#funcionalidades">Explora las funcionalidades <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="audience-card audience-promoter">
+            <span class="audience-emoji" aria-hidden="true">🎟️</span>
+            <span class="eyebrow">SI ORGANIZAS EVENTOS</span>
+            <h3>Para promotores</h3>
+            <p>Descubre artistas, compara perfiles, envía solicitudes y conversa sobre las condiciones de cada actuación.</p>
+            <a class="text-arrow" href="#como-funciona">Descubre el proceso <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
       </div>
     </section>
-    -->
+
+    <!-- CÓMO FUNCIONA -->
+    <section id="como-funciona" class="section section--alt" aria-labelledby="titulo-como">
+      <div class="container">
+        <h2 id="titulo-como" class="section-title">Cómo funciona</h2>
+        <p class="section-intro">De descubrir talento a hablar de una actuación, en cuatro pasos.</p>
+        <div class="steps-grid">
+          <article class="step-card"><span class="step-index">01</span><h3>Crea tu perfil</h3><p>Regístrate como DJ o contratante y prepara tu presentación.</p></article>
+          <article class="step-card"><span class="step-index">02</span><h3>Descubre talento</h3><p>Busca DJs y explora perfiles para encontrar el que encaje con el evento.</p></article>
+          <article class="step-card"><span class="step-index">03</span><h3>Envía una solicitud</h3><p>Contacta, recibe propuestas y gestiona el estado de cada solicitud.</p></article>
+          <article class="step-card"><span class="step-index">04</span><h3>Hablad del bolo</h3><p>Utiliza el chat para resolver dudas y concretar condiciones.</p></article>
+        </div>
+        <p class="section-footnote">La contratación mostrada en la versión académica es una simulación: no supone una contratación laboral real.</p>
+        <a href="#funcionalidades" class="btn btn-outline section-button">Ver demostraciones en vídeo <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section id="funcionalidades" class="section" aria-labelledby="titulo-funcionalidades">
+      <div class="container">
+
+        <h2 id="titulo-funcionalidades" class="section-title">
+          Funcionalidades
+        </h2>
+
+        <p class="section-intro">
+          Descubre todo lo que puedes hacer con DJEcho.
+          Una plataforma pensada para conectar DJs y promotores,
+          facilitar el contacto y dar nuevas oportunidades
+          al talento musical.
+        </p>
+
+        <div class="features-grid">
+
+          <!-- FUNCIONALIDAD 1 -->
+          <article class="feature-card">
+            <div class="feature-video">
+              <div class="video-placeholder">
+                <div class="play-symbol" aria-hidden="true">▶</div>
+                <span>Próximamente: vídeo de perfiles</span>
+              </div>
+            </div>
+
+            <div class="feature-content">
+              <span class="feature-number">01</span>
+              <h3 class="feature-title">Perfiles de DJs</h3>
+              <p class="feature-description">
+                Crea tu perfil profesional, muestra tu experiencia,
+                comparte tu contenido musical y destaca tus habilidades.
+                Tu perfil será tu carta de presentación para que
+                los promotores conozcan tu trabajo.
+              </p>
+            </div>
+          </article>
+
+          <!-- FUNCIONALIDAD 2 -->
+          <article class="feature-card">
+            <div class="feature-video">
+              <div class="video-placeholder">
+                <div class="play-symbol" aria-hidden="true">▶</div>
+                <span>Próximamente: vídeo de búsqueda</span>
+              </div>
+            </div>
+
+            <div class="feature-content">
+              <span class="feature-number">02</span>
+              <h3 class="feature-title">Busca talento</h3>
+              <p class="feature-description">
+                Encuentra DJs mediante un sistema de búsqueda
+                con filtros. Descubre nuevos artistas y consulta
+                sus perfiles para encontrar a la persona que
+                mejor encaje con tu evento.
+              </p>
+            </div>
+          </article>
+
+          <!-- FUNCIONALIDAD 3 -->
+          <article class="feature-card">
+            <div class="feature-video">
+              <div class="video-placeholder">
+                <div class="play-symbol" aria-hidden="true">▶</div>
+                <span>Próximamente: vídeo de solicitudes</span>
+              </div>
+            </div>
+
+            <div class="feature-content">
+              <span class="feature-number">03</span>
+              <h3 class="feature-title">Solicitudes</h3>
+              <p class="feature-description">
+                Contacta con los artistas a través de solicitudes
+                y consulta su estado. Acepta, rechaza o negocia
+                propuestas para organizar actuaciones de forma
+                sencilla y ordenada.
+              </p>
+            </div>
+          </article>
+
+          <!-- FUNCIONALIDAD 4 -->
+          <article class="feature-card">
+            <div class="feature-video">
+              <div class="video-placeholder">
+                <div class="play-symbol" aria-hidden="true">▶</div>
+                <span>Próximamente: vídeo del chat</span>
+              </div>
+            </div>
+
+            <div class="feature-content">
+              <span class="feature-number">04</span>
+              <h3 class="feature-title">Chat en tiempo real</h3>
+              <p class="feature-description">
+                Comunícate directamente con DJs y promotores.
+                Resuelve dudas, habla sobre las condiciones de
+                una actuación y mantén las conversaciones
+                organizadas dentro de DJEcho.
+              </p>
+            </div>
+          </article>
+
+          <!-- FUNCIONALIDAD 5 -->
+          <article class="feature-card">
+            <div class="feature-video">
+              <div class="video-placeholder">
+                <div class="play-symbol" aria-hidden="true">▶</div>
+                <span>Próximamente: vídeo de eventos</span>
+              </div>
+            </div>
+
+            <div class="feature-content">
+              <span class="feature-number">05</span>
+              <h3 class="feature-title">Eventos y códigos QR</h3>
+              <p class="feature-description">
+                Descubre cómo se gestionan los eventos dentro
+                de DJEcho y cómo los códigos QR se integran
+                en la experiencia de la plataforma.
+              </p>
+            </div>
+          </article>
+
+          <!-- FUNCIONALIDAD 6 -->
+          <article class="feature-card">
+            <div class="feature-video">
+              <div class="video-placeholder">
+                <div class="play-symbol" aria-hidden="true">▶</div>
+                <span>Próximamente: vídeo de valoraciones</span>
+              </div>
+            </div>
+
+            <div class="feature-content">
+              <span class="feature-number">06</span>
+              <h3 class="feature-title">Valoraciones</h3>
+              <p class="feature-description">
+                Conoce el sistema de valoraciones entre DJs
+                y contratantes, pensado para compartir
+                experiencias y generar confianza dentro
+                de la comunidad.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         4. CONTÁCTANOS
+         NUEVO APARTADO
+         ========================================== -->
+
+
+    <!-- PRUEBA DJECHO: ENLACE DE APK PENDIENTE -->
+    <section id="prueba" class="section section--alt" aria-labelledby="titulo-prueba">
+      <div class="container trial-layout">
+        <div>
+          <p class="eyebrow">SÉ DE LOS PRIMEROS EN PROBARLA</p>
+          <h2 id="titulo-prueba" class="section-title">Prueba DJEcho</h2>
+          <p class="section-intro">Estamos preparando una versión de demostración para recibir impresiones de DJs y promotores. Cuando esté disponible, podrás acceder desde aquí.</p>
+          <div class="trial-actions">
+            <!-- SUSTITUIR por <a class="btn btn-primary" href="URL_DE_LA_APK">Descargar para Android</a> cuando exista la APK -->
+            <span class="btn btn-disabled" aria-disabled="true">Descarga para Android · Próximamente</span>
+            <a class="btn btn-outline" href="#opiniones">Déjanos tu opinión</a>
+          </div>
+          <p class="section-footnote">Todavía no hay descarga pública habilitada. La disponibilidad para iPhone se anunciará si se publica una versión compatible.</p>
+        </div>
+        <div class="trial-visual" aria-hidden="true"><div class="phone"><div class="phone-notch"></div><img src="images/LOGODJEcho.png" alt=""></div><span class="trial-glow"></span></div>
+      </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES -->
+    <section id="preguntas" class="section" aria-labelledby="titulo-faq">
+      <div class="container faq-container">
+        <h2 id="titulo-faq" class="section-title">Preguntas frecuentes</h2>
+        <p class="section-intro">Lo esencial sobre DJEcho antes de empezar.</p>
+        <div class="faq-list">
+          <details><summary>¿Qué es DJEcho?</summary><p>Una plataforma que pone en contacto a DJs con promotores y organizadores de eventos, facilitando el descubrimiento de talento y la comunicación.</p></details>
+          <details><summary>¿A quién está dirigida?</summary><p>A DJs que quieran darse a conocer y a contratantes que estén buscando artistas para sus eventos.</p></details>
+          <details><summary>¿DJEcho es gratuita?</summary><p>La versión de prueba del proyecto está planteada como gratuita. Las condiciones de una posible versión comercial todavía no están definidas.</p></details>
+          <details><summary>¿Se puede negociar una propuesta?</summary><p>Las solicitudes y el chat permiten intercambiar propuestas y conversar sobre las condiciones de una actuación.</p></details>
+          <details><summary>¿Puedo contratar legalmente a un DJ desde la demo?</summary><p>No. La contratación de la versión académica se representa mediante una simulación y no formaliza contrataciones laborales reales.</p></details>
+          <details><summary>¿Dónde puedo probar la app?</summary><p>Cuando esté disponible la versión de prueba, publicaremos el acceso en el apartado «Prueba DJEcho» de esta web.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMENTARIOS Y OPINIONES: SECCIÓN INDEPENDIENTE -->
+    <section id="opiniones" class="section section--alt" aria-labelledby="titulo-opiniones">
+      <div class="container">
+        <h2 id="titulo-opiniones" class="section-title">Comentarios y opiniones</h2>
+        <p class="section-intro">Tu experiencia nos ayuda a mejorar. Queremos conocer qué funciona, qué cambiarías y qué te gustaría encontrar en DJEcho.</p>
+        <div class="feedback-grid">
+          <article class="feedback-card">
+            <span class="feedback-icon" aria-hidden="true">✦</span>
+            <h3>Queremos escucharte</h3>
+            <p>Si has probado DJEcho o tienes alguna sugerencia, escríbenos. Tu comentario llegará directamente al equipo.</p>
+            <a class="btn btn-primary" href="mailto:lajarasociados@gmail.com?subject=Opini%C3%B3n%20sobre%20DJEcho">Enviar mi opinión <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="feedback-card feedback-card-outline">
+            <span class="feedback-icon" aria-hidden="true">“</span>
+            <h3>Opiniones de la comunidad</h3>
+            <p>Este espacio estará dedicado a experiencias reales de DJs y promotores que prueben la plataforma.</p>
+            <p class="feedback-note">Publicaremos comentarios únicamente con autorización de sus autores. Aún no hay testimonios publicados.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section section--alt" aria-labelledby="titulo-contacto">
+      <div class="container">
+
+        <h2 id="titulo-contacto" class="section-title">
+          Contáctanos
+        </h2>
+
+        <p class="section-intro">
+          ¿Tienes alguna pregunta sobre DJEcho?
+          ¿Eres DJ, promotor o simplemente quieres conocer
+          más sobre nuestro proyecto?
+          Estaremos encantados de escucharte.
+        </p>
+
+        <div class="contact-layout">
+
+          <!-- CONTACTO POR EMAIL -->
+          <article class="contact-card">
+
+            <h3 class="contact-heading">Escríbenos</h3>
+
+            <p>
+              Si tienes dudas, sugerencias o quieres colaborar
+              con nosotros, puedes ponerte en contacto
+              con el equipo de LÁJAR ASOCIADOS.
+            </p>
+
+            
+
+              <a class="contact-link"
+                 href="mailto:lajarasociados@gmail.com">
+                Enviar correo
+              </a>
+
+
+
+          </article>
+
+          <!-- REDES SOCIALES -->
+          <article class="contact-card">
+
+            <h3 class="contact-heading">Síguenos</h3>
+
+            <p>
+              Sigue la evolución de DJEcho, descubre
+              las novedades del proyecto y conoce
+              los próximos pasos de nuestro equipo.
+            </p>
+
+            <div class="social-list">
+
+              
+                
+                <a class="contact-link"
+                   href="https://www.instagram.com/dj.echo5?psln=aXI5bWdvMWFrYzlq&utm_source=qr"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                  Instagram
+                </a>
+              
+
+
+              
+                <a class="contact-link"
+                   href="https://www.tiktok.com/@_djecho_?is_from_webapp=1&sender_device=pc"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                  Tiktok
+                </a>
+              
+
+
+            </div>
+
+          </article>
+
+        </div>
+
+        <div class="contact-banner">
+          <p>
+            La música conecta personas. DJEcho las acerca.
+          </p>
+        </div>
+
+      </div>
+    </section>
 
   </main>
 
+  <!-- ==========================================
+       FOOTER
+       ========================================== -->
+
   <footer class="site-footer">
-    <div class="container">© <span id="year">2026</span> LÁJAR ASOCIADOS</div>
+    <div class="container">
+      © <span id="year">2026</span> LÁJAR ASOCIADOS · <a href="#contacto">Contacto</a> · <a href="#preguntas">FAQ</a> · <a href="#opiniones">Opiniones</a>
+    </div>
   </footer>
+
+  <!-- ==========================================
+       JAVASCRIPT
+       ========================================== -->
 
   <script>
     (function () {
       "use strict";
 
-      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
 
-      /* 1. Si una imagen no carga, se muestra un marcador en su lugar */
-      function placeholder(kind) {
-        var svg;
-        if (kind === "avatar") {
-          svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">' +
-                '<rect width="200" height="200" fill="#3B2A7A"/>' +
-                '<circle cx="100" cy="78" r="36" fill="#C9C0D8"/>' +
-                '<path d="M28 200c0-42 32-68 72-68s72 26 72 68z" fill="#C9C0D8"/></svg>';
-        } else {
-          svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">' +
-                '<rect width="400" height="300" fill="#3B2A7A"/>' +
-                '<text x="200" y="158" font-family="sans-serif" font-size="22" ' +
-                'fill="#F4EEE2" text-anchor="middle">Imagen provisional</text></svg>';
-        }
-        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-      }
-      document.querySelectorAll("img[data-fallback]").forEach(function (img) {
-        function usePlaceholder() {
-          img.removeEventListener("error", usePlaceholder);
-          img.src = placeholder(img.getAttribute("data-fallback"));
-        }
-        img.addEventListener("error", usePlaceholder);
-        /* Por si el fallo ocurrió antes de que se cargara este script */
-        if (img.complete && img.naturalWidth === 0) usePlaceholder();
-      });
+      const toggle = document.querySelector(".nav-toggle");
+      const menu = document.getElementById("menu-principal");
 
-      /* 2. Desplazamiento suave al pulsar los enlaces del menú */
-      document.querySelectorAll('a[href^="#"]').forEach(function (link) {
-        link.addEventListener("click", function (e) {
-          var target = document.querySelector(link.getAttribute("href"));
-          if (!target) return;
-          e.preventDefault();
-          target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-          history.replaceState(null, "", link.getAttribute("href"));
-        });
-      });
-
-      /* 3. Marca en el menú el apartado que se está viendo */
-      var navLinks = document.querySelectorAll(".site-nav a");
-      if ("IntersectionObserver" in window) {
-        var observer = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (!entry.isIntersecting) return;
-            navLinks.forEach(function (a) {
-              a.classList.toggle("is-active", a.getAttribute("href") === "#" + entry.target.id);
-            });
-          });
-        }, { rootMargin: "-40% 0px -55% 0px" });
-        document.querySelectorAll("main section[id]").forEach(function (s) { observer.observe(s); });
-      }
-
-      /* 4. Menú hamburguesa: abrir y cerrar */
-      var toggle = document.querySelector(".nav-toggle");
-      var menu = document.getElementById("menu-principal");
+      // Abrir o cerrar el menú hamburguesa.
       function setMenu(open) {
+        if (!toggle || !menu) return;
+
         menu.classList.toggle("is-open", open);
         toggle.setAttribute("aria-expanded", String(open));
-        toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+        toggle.setAttribute(
+          "aria-label",
+          open ? "Cerrar menú" : "Abrir menú"
+        );
       }
+
       if (toggle && menu) {
+
         toggle.addEventListener("click", function () {
-          setMenu(toggle.getAttribute("aria-expanded") !== "true");
+          const isOpen = toggle.getAttribute("aria-expanded") === "true";
+          setMenu(!isOpen);
         });
-        /* Se cierra al elegir un apartado */
-        menu.querySelectorAll("a").forEach(function (a) {
-          a.addEventListener("click", function () { setMenu(false); });
+
+        // Cerrar al pulsar fuera.
+        document.addEventListener("click", function (e) {
+          if (!menu.classList.contains("is-open")) return;
+
+          if (!menu.contains(e.target) && !toggle.contains(e.target)) {
+            setMenu(false);
+          }
         });
-        /* Se cierra con Escape */
+
+        // Cerrar pulsando Escape.
         document.addEventListener("keydown", function (e) {
           if (e.key === "Escape" && menu.classList.contains("is-open")) {
             setMenu(false);
             toggle.focus();
           }
         });
-        /* Se cierra al pulsar fuera del menú */
-        document.addEventListener("click", function (e) {
-          if (!menu.classList.contains("is-open")) return;
-          if (!menu.contains(e.target) && !toggle.contains(e.target)) setMenu(false);
+      }
+
+      // Los desplegables se cierran al seleccionar un enlace o abrir otro.
+      const navDetails = document.querySelectorAll(".header-dropdown details, .mobile-nav-group");
+      navDetails.forEach(function (details) {
+        details.addEventListener("toggle", function () {
+          if (!details.open) return;
+          navDetails.forEach(function (other) {
+            if (other !== details) other.open = false;
+          });
+        });
+        details.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () { details.open = false; });
+        });
+      });
+
+      // Navegación suave entre apartados.
+      document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        link.addEventListener("click", function (e) {
+          const hash = link.getAttribute("href");
+
+          if (!hash || hash === "#") return;
+
+          const target = document.getElementById(hash.substring(1));
+
+          if (!target) return;
+
+          e.preventDefault();
+
+          target.scrollIntoView({
+            behavior: reduceMotion ? "auto" : "smooth",
+            block: "start"
+          });
+
+          history.replaceState(null, "", hash);
+          setMenu(false);
+        });
+      });
+
+      // Marcar el apartado activo.
+      const navLinks = document.querySelectorAll(".site-nav a, .header-links a");
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+
+            navLinks.forEach(function (link) {
+              link.classList.toggle(
+                "is-active",
+                link.getAttribute("href") === "#" + entry.target.id
+              );
+            });
+          });
+        }, {
+          rootMargin: "-30% 0px -60% 0px"
+        });
+
+        document.querySelectorAll("main section[id]").forEach(function (section) {
+          observer.observe(section);
         });
       }
 
-      
-      /* 5. Año actual en el pie de página */
-      var year = document.getElementById("year");
-      if (year) year.textContent = new Date().getFullYear();
+      // Año automático.
+      const year = document.getElementById("year");
+      if (year) {
+        year.textContent = new Date().getFullYear();
+      }
+
     })();
   </script>
+
 </body>
 </html>
