@@ -259,7 +259,7 @@
     }
 
     /* ==============================================
-       1. CONÓCENOS
+1. CONÓCENOS
        ============================================== */
 
     .about {
@@ -481,7 +481,7 @@
     }
 
     /* ==============================================
-       2. NUESTRO PROYECTO
+2. NUESTRO PROYECTO
        ============================================== */
 
     .project {
@@ -543,7 +543,7 @@
     }
 
     /* ==============================================
-       3. FUNCIONALIDADES DE DJECHO
+3. FUNCIONALIDADES DE DJECHO
        NUEVA SECCIÓN
        ============================================== */
 
@@ -651,7 +651,7 @@
     }
 
     /* ==============================================
-       4. CONTÁCTANOS
+4. CONTÁCTANOS
        NUEVA SECCIÓN
        ============================================== */
 
@@ -854,7 +854,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      * {
+      *, *::before, *::after {
         transition: none !important;
         animation: none !important;
         scroll-behavior: auto !important;
@@ -1175,7 +1175,7 @@
 
 
     <!-- ==========================================
-         1. CONÓCENOS
+1. CONÓCENOS
          ========================================== -->
 
     <section id="conocenos" class="section" aria-labelledby="titulo-conocenos">
@@ -1307,7 +1307,7 @@
     </section>
 
     <!-- ==========================================
-         2. NUESTRO PROYECTO
+2. NUESTRO PROYECTO
          ========================================== -->
 
     <section id="proyecto" class="section section--alt" aria-labelledby="titulo-proyecto">
@@ -1361,13 +1361,13 @@
     </section>
 
     <!-- ==========================================
-         3. FUNCIONALIDADES
+3. FUNCIONALIDADES
          NUEVO APARTADO
 
          PARA AÑADIR UN VÍDEO:
-         1. Crea una carpeta llamada videos.
-         2. Guarda dentro el archivo MP4.
-         3. Sustituye el div.video-placeholder
+1. Crea una carpeta llamada videos.
+2. Guarda dentro el archivo MP4.
+3. Sustituye el div.video-placeholder
             de la tarjeta correspondiente por:
 
          <video controls preload="metadata">
@@ -1563,24 +1563,23 @@
     </section>
 
     <!-- ==========================================
-         4. CONTÁCTANOS
+4. CONTÁCTANOS
          NUEVO APARTADO
          ========================================== -->
 
 
-    <!-- PRUEBA DJECHO: ENLACE DE APK PENDIENTE -->
+    <!-- PRUEBA DJECHO: ENLACE DE APK -->
     <section id="prueba" class="section section--alt" aria-labelledby="titulo-prueba">
       <div class="container trial-layout">
         <div>
           <p class="eyebrow">SÉ DE LOS PRIMEROS EN PROBARLA</p>
           <h2 id="titulo-prueba" class="section-title">Prueba DJEcho</h2>
-          <p class="section-intro">Estamos preparando una versión de demostración para recibir impresiones de DJs y promotores. Cuando esté disponible, podrás acceder desde aquí.</p>
+          <p class="section-intro">Ya puedes acceder a la versión de demostración para Android y compartir tus impresiones con el equipo.</p>
           <div class="trial-actions">
-            <!-- SUSTITUIR por <a class="btn btn-primary" href="URL_DE_LA_APK">Descargar para Android</a> cuando exista la APK -->
-            <span class="btn btn-disabled" aria-disabled="true">Descarga para Android · Próximamente</span>
+            <a class="btn btn-primary" href="https://expo.dev/accounts/lajarasociados5/projects/app-djs/builds/938b51f6-2853-45d6-bfe2-f8ae229eccd0" target="_blank" rel="noopener noreferrer">Descargar para Android <span aria-hidden="true">↗</span></a>
             <a class="btn btn-outline" href="#opiniones">Déjanos tu opinión</a>
           </div>
-          <p class="section-footnote">Todavía no hay descarga pública habilitada. La disponibilidad para iPhone se anunciará si se publica una versión compatible.</p>
+          <p class="section-footnote">El enlace abre la compilación en Expo para descargar el APK en Android (puede requerir iniciar sesión en Expo o permitir orígenes desconocidos en el dispositivo). La versión para iPhone se anunciará si se publica.</p>
         </div>
         <div class="trial-visual" aria-hidden="true"><div class="phone"><div class="phone-notch"></div><img src="images/LOGODJEcho.png" alt=""></div><span class="trial-glow"></span></div>
       </div>
